@@ -1,6 +1,11 @@
 from flask import Flask, jsonify
+
 app = Flask(__name__)
 
-@app.get("/health")
+@app.route('/health')
 def health():
-    return jsonify(status="ok")
+    return "OK"
+
+@app.route('/time')
+def time():
+    return jsonify({"time": "now"})
